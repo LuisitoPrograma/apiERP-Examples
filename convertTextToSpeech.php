@@ -23,15 +23,11 @@ $payload_convert_text_to_speech = ['setAuthToken' => $setAuthToken];
 switch($tts_example){
 case 'synthesize':
 //GENERAR UN WAV CORTO DE FORMA INMEDIATA
-$payload_convert_text_to_speech += ['action' => 'synthesize', 'model' => 'piper', 'voice' => 'es_AR-daniela-high', 'input' => 'Hola Luis, bienvenido al asistente de Fasyb.', 'speed' => 1.0, 'response_format' => 'wav', 'async' => false];
+$payload_convert_text_to_speech += ['action' => 'synthesize', 'model' => 'piper', 'voice' => 'es_AR-daniela-high', 'input' => 'Hola Luis, bienvenido a Fasyb. ¿En qué puedo ayudarte?', 'speed' => 1.0, 'response_format' => 'wav', 'async' => false];
 break;
 case 'queue':
 //ENVIAR UN TEXTO LARGO A LA COLA
 $payload_convert_text_to_speech += ['action' => 'synthesize', 'model' => 'piper', 'voice' => 'es_AR-daniela-high', 'input' => str_repeat('Este es un mensaje de prueba de procesamiento asíncrono. ', 15), 'speed' => 1.0, 'response_format' => 'wav', 'async' => true];
-break;
-case 'stream':
-//GENERAR AUDIO PCM PROGRESIVO PARA CONVERSACIONES
-$payload_convert_text_to_speech += ['action' => 'stream', 'model' => 'piper', 'voice' => 'es_AR-daniela-high', 'input' => 'Hola Luis, bienvenido al asistente de Fasyb. ¿En qué puedo ayudarte?', 'speed' => 1.0, 'response_format' => 'pcm', 'async' => false];
 break;
 case 'status':
 case 'download':
@@ -41,42 +37,6 @@ $payload_convert_text_to_speech += ['action' => $tts_example, 'job_id' => $tts_j
 break;
 default:
 throw new InvalidArgumentException('Ejemplo TTS desconocido.');
-}
-
-//PROCESS APIERP - STREAM TEXT TO SPEECH
-if($tts_example === 'stream'){
-
-$tts_result = initializeApiERP()->streamTextToSpeech(
-$payload_convert_text_to_speech,
-$setMasterAuthToken,
-static function(array $event): bool{
-
-echo json_encode($event, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n";
-
-flush();
-
-return true;
-
-}
-);
-
-if($tts_result['success'] === true){
-
-echo json_encode([
-'type' => 'done'
-] + $tts_result['message'], JSON_THROW_ON_ERROR) . "\n";
-
-}else{
-
-echo json_encode([
-'type' => 'error',
-'message' => $tts_result['message']
-], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n";
-
-}
-
-exit($tts_result['success'] ? 0 : 1);
-
 }
 
 //PROCESS APIERP - CONVERT TEXT TO SPEECH

@@ -17,7 +17,7 @@ $setAuthToken = '';
 
 //EJEMPLO A EJECUTAR
 //CAMBIAR ESTE VALOR POR CUALQUIERA DE LOS CASOS DEL SWITCH
-$ai_example = 'chat_text';
+$ai_example = 'chat_deepseek';
 
 //PAYLOAD BASE PARA CHAT
 $payload_call_artificial_intelligence = [
